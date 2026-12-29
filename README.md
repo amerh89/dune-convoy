@@ -2,6 +2,8 @@
 
 [Play on GitHub Pages](https://amerh89.github.io/dune-convoy/) · [Asset credits](ATTRIBUTION.md)
 
+![Convoy at the first ambush, captured in Chromium](docs/battle.jpg)
+
 Escort cargo through five desert regions and 50 missions. Build roadside defenses before the convoy reaches each ambush. Your vehicles fight automatically. You decide when to halt, which attackers to prioritize and where to spend your limited cash.
 
 ## First patrol

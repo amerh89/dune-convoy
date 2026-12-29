@@ -36,3 +36,44 @@ jobs:
     steps:
       - uses: actions/deploy-pages@v4
         id: publish
+      - name: Verify published game and assets
+        env:
+          SITE: ${{ steps.publish.outputs.page_url }}
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import {setTimeout as sleep} from 'node:timers/promises'
+          const site = new URL(process.env.SITE)
+          assert.equal(site.protocol, 'https:')
+          async function read(path) {
+            const url = new URL(path, site)
+            for (let attempt = 0; attempt < 8; attempt++) {
+              const response = await fetch(url)
+              if (response.ok) {
+                const bytes = await response.arrayBuffer()
+                assert.ok(bytes.byteLength > 0)
+                console.log(response.status, url.href, bytes.byteLength)
+                return new TextDecoder().decode(bytes)
+              }
+              console.warn(url.href, response.status)
+              await sleep(5000)
+            }
+            throw Error('Unavailable: ' + url)
+          }
+          const html = await read('./')
+          assert.match(html, /Dune Convoy/)
+          const js = html.match(/src="([^"]+\.js)"/)[1]
+          const css = html.match(/href="([^"]+\.css)"/)[1]
+          const [bundle,styles,manifest,sw] = await Promise.all([js,css,'manifest.webmanifest','sw.js','hero.webp','score.mp3','180.png','192.png','512.png'].map(read))
+          assert.ok(bundle.includes('duneConvoy.save'))
+          assert.ok(styles.includes('#hud'))
+          assert.equal(JSON.parse(manifest).scope, './')
+          assert.ok(sw.includes('dune-convoy-'))
+          JS
+      - name: Launch public game in headless Chrome
+        env:
+          SITE: ${{ steps.publish.outputs.page_url }}
+        run: |
+          google-chrome --headless --disable-gpu --window-size=926,428 --virtual-time-budget=6000 --dump-dom "$SITE" > "$RUNNER_TEMP/game.html"
+          grep -q 'Start convoy' "$RUNNER_TEMP/game.html"
+          grep -q '<canvas' "$RUNNER_TEMP/game.html"
