@@ -1,0 +1,37 @@
+{
+  "name": "dune-convoy",
+  "version": "1.0.0",
+  "description": "Dune Convoy - Desert Warfare",
+  "scripts": {
+    "test": "node --import tsx --test src/*.test.ts",
+    "dev": "vite",
+    "build": "vite build && node cache.mjs",
+    "check": "tsc --noEmit",
+    "preview": "vite preview",
+    "smoke": "node smoke.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amerh89/dune-convoy.git"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/amerh89/dune-convoy/issues"
+  },
+  "homepage": "https://github.com/amerh89/dune-convoy#readme",
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/rajdhani": "^6.0.0",
+    "lucide": "^1.96.0",
+    "phaser": "3.90"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.1",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}
