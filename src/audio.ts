@@ -1,9 +1,12 @@
 import {save} from './save'
 let ctx:AudioContext, noise:AudioBuffer, motor:GainNode, song:AudioBufferSourceNode, volume:GainNode
+let lastMusic=-1,lastEngine=-1
 export function mix(active:boolean,moving:boolean){
  if(!ctx)return
- volume.gain.setTargetAtTime(save.music&&!document.hidden?(active?.32:.51):0,ctx.currentTime,.06)
- motor.gain.setTargetAtTime(active&&save.sfx?(moving?.16:.06):0,ctx.currentTime,.18)
+ const level=save.music&&!document.hidden?(active?.32:.51):0
+ const rpm=active&&save.sfx?(moving?.16:.06):0
+ if(lastMusic!==level)volume.gain.setTargetAtTime(lastMusic=level,ctx.currentTime,.06)
+ if(lastEngine!==rpm)motor.gain.setTargetAtTime(lastEngine=rpm,ctx.currentTime,.18)
 }
 export function unlock(){
  if(ctx){if(ctx.state!=='running')void ctx.resume();return}
@@ -46,7 +49,7 @@ export function sound(name:string,i=0){
  }else if(name==='boom'){pulse(145,26,.6,.27);pulse(2400,95,.83,.44,'noise')}
  else if(name==='warning'){pulse(510,920,.32,.08,'square');pulse(550,900,.24,.07,'square',.32)}
  else if(name==='ability'){pulse(130+i*70,1450,.52,.16,'triangle');pulse(2300,200,.82,.31,'noise',.3)}
- else if(name==='build'){pulse(1100,400,.24,.24,'noise');pulse(380,760,.21,.16,'triangle',.08)}
+ else if(name==='build'){pulse(1100,400,.24,.24,'noise');pulse(380,i?1320:760,i?.39:.21,.16,'triangle',.08)}
  else if(name==='lost'||name==='won'){pulse(name==='won'?230:330,name==='won'?920:55,1.35,.25,'triangle');pulse(550,150,.95,.3,'noise')}
  else pulse(880,320,.083,.1,'triangle')
 }

@@ -42,7 +42,7 @@ function events(s:Simulation,dt:number){
   if(k==='boom'){shake=save.shake?4:0;burst(e,7+view.quality*4);if(save.vibration)navigator.vibrate?.(18)}
   if(k==='build')burst(e,6)
   if(k==='shot'||k==='build'||k==='warning'||k==='boom'||k==='ability')sound(k,e.type)
-  if(k!=='hit'||view.quality&&Math.random()<.65)add(e,e.duration??(k==='shot'?.17:k==='hit'?.52:k==='ability'?1.12:.91))
+  if(k!=='hit'||view.quality&&Math.random()<.65)add(e,e.duration??(k==='shot'?(e.type===2?.21:e.type===9?.25:.17):k==='hit'?.52:k==='ability'?1.12:.91))
  }
  s.events.length=0
 }
@@ -67,13 +67,32 @@ function drawFX(c:C,a:Anim){
  c.globalAlpha=Math.min(1,2*(1-t))
  if(kind==='shot'&&to){
   const color=palette[i],dx=to.x-x,dy=to.y-y
+  if(i===9){
+   c.strokeStyle='#21262a';c.lineWidth=3
+   for(const side of [-1,1]){
+    c.beginPath();c.moveTo(x-9,y-14+side*6);c.lineTo(x+9,y-14-side*6);c.stroke()
+    for(const wing of [-1,1])disk(c,x+wing*9,y-14+side*6,6,'#20212899',2.5)
+   }
+   disk(c,x,y-14,6,'#352d28',4);disk(c,x,y-15,4,'#ffc248',2)
+  }
+  if(i===7)ring(c,to.x,to.y,14+85*t,color)
+  if(i===5)ring(c,to.x,to.y,24-19*t,color)
   c.translate(x,y-14);c.rotate(Math.atan2(dy+5,dx))
   const d=Math.hypot(dx,dy+5)
+  if(i===2){
+   const m=t*t*d
+   for(let j=0;j<m;j+=7)disk(c,j,2*Math.sin(j),4+6*(m-j)/d,'#eae2d39c')
+   glow(c,m-8,0,18,'#ff8514')
+   disk(c,m,0,10,'#332d27',3.6);disk(c,m,0,8,'#f3e3c7',2)
+   disk(c,m+6,0,3,'#fa4929')
+   c.restore();return
+  }
   c.strokeStyle=color;c.lineWidth=[1.7,4,3,3,6,1,5,4,4,2,1.8][i]
   if(i===3||i===7||i===6){c.shadowColor=color;c.shadowBlur=9}
   c.beginPath();c.moveTo(i===0||i===10?d*t*.75:0,0)
   if(i===3)for(let j=8;j<d;j+=9)c.lineTo(j,Math.random()*12-6)
   c.lineTo(d,0);c.stroke()
+  if(i===6||i===8){c.strokeStyle='white';c.lineWidth=1.4;c.stroke()}
   if(i===4)for(let j=0;j<10;j++)glow(c,d*j/10,Math.sin(j*38+t*17)*6,10+j,'#ff7816')
   glow(c,d,0,12,color);glow(c,12,0,i===1?25:12,'#ffb124')
  }else if(kind==='hit'&&to){
