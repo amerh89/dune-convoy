@@ -7,6 +7,6 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise
 self.addEventListener('fetch',e=>{
  const r=e.request
  if(r.method!=='GET'||!r.url.startsWith(self.registration.scope))return
- e.respondWith(caches.open(name).then(async c=>(await c.match(r,{ignoreSearch:true}))||fetch(r)))
+ e.respondWith(caches.open(name).then(async c=>(await c.match(r,{ignoreSearch:true,ignoreVary:true}))||fetch(r)))
 })
 `)

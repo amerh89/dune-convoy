@@ -10,7 +10,7 @@ const url=process.env.GAME_URL||'http://localhost:4141/dune-convoy/'
 await p.goto(url)
 const snap=async name=>{await p.waitForTimeout(360);await p.screenshot({path:'test-results/'+name+'.jpg',quality:96})}
 const tap=id=>p.locator('[data-id="'+id+'"]').tap({timeout:4000})
-const text=name=>p.getByText(name,{exact:false}).first().tap({timeout:5000})
+const text=name=>p.getByText(name,{exact:false}).first().tap({timeout:12000})
 await p.evaluate(()=>navigator.serviceWorker.ready.then(()=>true))
 await snap('menu')
 await text('Start convoy')

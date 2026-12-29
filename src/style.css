@@ -52,3 +52,8 @@ body{background:#181514;color:#fff5e2;user-select:none;-webkit-user-select:none;
 @media(max-width:760px){#hud .meter{min-width:0}#hud button{padding:0 .45em}#controls{font-size:14px}}
 #notice.lower{top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + .48em);font-size:.9em}
 @media(max-width:690px){#notice.lower{display:none}}
+#hud .meter:nth-child(3) svg{color:#bbec88}
+#hud .meter:nth-child(4) svg{color:#fff}
+#boss{position:static;transform:none;flex:1;max-width:16em;min-width:0;padding:.54em .25em;letter-spacing:.015em;border:1px solid #ffceb4;font-size:.94em}
+#hud .top:has(#boss:not(:empty)) .mission{margin-right:0}
+@media(max-width:790px){#hud .top:has(#boss:not(:empty)) .mission{display:none}}

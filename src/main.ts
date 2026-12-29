@@ -32,11 +32,11 @@ function start(config:Config){
  reset(s);active=true;menus.style.display='none';hud.hidden=false
  hud.innerHTML=`<div class="top">
  <div class="mission"><b>${String(config.mission).padStart(2,'0')}</b><div>${config.mode==='campaign'?regions[Math.floor((config.mission-1)/10)]:config.mode}<div class="progress"><div id="route"></div></div></div></div>
- <div class="meter">${icon('Truck')}<span id="health"></span></div>
+ <div id="boss"></div><div class="meter">${icon('Truck')}<span id="health"></span></div>
  <div class="meter">${icon('Skull')}<span id="wave"></span></div>
  <div class="meter gold">${icon('Coins')}<span id="cash"></span></div>
  ${button('rate','1×')}${button('pause','','Pause')}</div>
- <div id="boss"></div><div id="notice"></div>
+ <div id="notice"></div>
  <div id="controls"></div><div id="modal" hidden></div>`
  controls();update();scene?.refresh()
 }
@@ -109,7 +109,7 @@ function update(){
   else if(!s.speed)note='Auto-move after 12s'
   else if(s.engaged&&s.wave===1&&s.config.mission===1)note='Tap enemy to focus fire'
  }
- $('notice').className=started&&!selected&&pad<0?'lower':'';set('notice',note)
+ $('notice').className=started&&!selected&&pad<0?'lower':'';set('notice',boss?'':note)
 }
 function pause(){
  if(!active)return

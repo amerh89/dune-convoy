@@ -99,7 +99,9 @@ export function paint(c:C,s:Simulation,dt:number){
  if(v.auto){
   const f=dt===0?1:Math.min(1,dt*6)
   v.x+=(s.distance+v.w*.14-v.x)*f
-  const y=(s.road(s.distance+140)+s.road(s.distance-65))/2
+  const boss=s.units.find(u=>u.kind==="enemy"&&u.type>=9)
+  const roadY=(s.road(s.distance+140)+s.road(s.distance-65))/2
+  const y=boss?roadY*.52+boss.y*.48:roadY
   v.y+=(y-v.y)*f
  }
  v.x=clamp(v.x,v.w/2,ground.width-v.w/2)
